@@ -55,26 +55,42 @@ const loadDone = new Promise((resolve) => {
 });
 await send("Page.reload", { ignoreCache: true });
 await loadDone;
-await new Promise((r) => setTimeout(r, 500));
+await new Promise((r) => setTimeout(r, 900));
 
+// Force the redesigned script even if an older extension already painted.
 const injected = await send("Runtime.evaluate", {
   expression: contentJs,
+  awaitPromise: false,
   returnByValue: true,
 });
-await new Promise((r) => setTimeout(r, 500));
+await new Promise((r) => setTimeout(r, 1500));
+
 const check = await send("Runtime.evaluate", {
   expression: `({
     title: document.title,
     marker: document.body && document.body.getAttribute('data-blower-svn-gui'),
-    hasRev: !!document.querySelector('.rev'),
-    dirCount: document.querySelectorAll('div.dir').length,
-    fileCount: document.querySelectorAll('div.file').length,
-    sampleDirs: [...document.querySelectorAll('div.dir a')].slice(0,5).map(a => a.textContent.trim()),
-    bodyText: (document.body && document.body.innerText || '').slice(0, 400),
-    contentType: document.contentType,
-    xsltWarningGone: !(document.body && document.body.innerText || '').includes('XSLT')
+    hasShell: !!document.querySelector('.bsv-shell'),
+    hasPath: !!document.querySelector('.bsv-path'),
+    hasFilter: !!document.querySelector('#bsv-filter'),
+    rowCount: document.querySelectorAll('.bsv-row').length,
+    dirRows: document.querySelectorAll('.bsv-row[data-kind="dir"]').length,
+    sample: [...document.querySelectorAll('.bsv-row .bsv-name')].slice(0,5).map(n => n.textContent.trim()),
+    pathText: (document.querySelector('.bsv-path') || {}).textContent || '',
+    bodySnippet: (document.body && document.body.innerText || '').slice(0, 400),
+    xsltWarningGone: !(document.body && document.body.innerText || '').includes('XSLT'),
+    oldUiGone: !(document.body && document.body.innerText || '').includes('via Blower SVN GUI')
   })`,
   returnByValue: true,
 });
-console.log(JSON.stringify({ injectedError: injected.exceptionDetails || null, check: check.result.value }, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      url: page.url,
+      injectedError: injected.exceptionDetails || null,
+      check: check.result.value,
+    },
+    null,
+    2
+  )
+);
 ws.close();

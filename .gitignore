@@ -13,6 +13,12 @@ bin-release/
 *.ipa
 *.apk
 
+# Extension deliverable zips (built locally / unpacked by user)
+*.zip
+dist/*.zip
+blower-svn-gui-*/
+blower-svn-gui-*.zip
+
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
