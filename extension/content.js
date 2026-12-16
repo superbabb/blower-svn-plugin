@@ -2,7 +2,7 @@
   "use strict";
 
   const MARKER = "data-blower-svn-gui";
-  const VERSION = "1.0.4";
+  const VERSION = "1.0.5";
   // Skip only when this exact version already painted the page.
   if (
     document.body?.getAttribute(MARKER) === VERSION &&
@@ -126,9 +126,9 @@
     }
   }
 
-  const ICON_UP = `<svg class="bsv-ico" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 3.5 3.5 10H7v6.5h6V10h3.5L10 3.5Z"/></svg>`;
-  const ICON_DIR = `<svg class="bsv-ico" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4.2l1.3 1.5H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4A1.5 1.5 0 0 1 2.5 14.5v-9Z"/></svg>`;
-  const ICON_FILE = `<svg class="bsv-ico" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.5 2.5h6l3 3V17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Zm6 .8V6h2.6L11.5 3.3Z"/></svg>`;
+  const ICON_UP = `<svg class="bsv-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 3.5 3.5 10H7v6.5h6V10h3.5L10 3.5Z"/></svg>`;
+  const ICON_DIR = `<svg class="bsv-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4.2l1.3 1.5H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4A1.5 1.5 0 0 1 2.5 14.5v-9Z"/></svg>`;
+  const ICON_FILE = `<svg class="bsv-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.5 2.5h6l3 3V17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Zm6 .8V6h2.6L11.5 3.3Z"/></svg>`;
 
   const FALLBACK_CSS = `
 :root {
@@ -147,16 +147,16 @@
   --bsv-radius: 10px;
   --bsv-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --bsv-mono: "Cascadia Mono", "Consolas", "Microsoft YaHei UI", monospace;
-  --bsv-row-h: 36px;
-  --bsv-row-gap: 6px;
-  --bsv-ico: 16px;
+  --bsv-row-h: 44px;
+  --bsv-row-gap: 8px;
+  --bsv-ico: 18px;
 }
 html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
   color: var(--bsv-ink);
-  font: 15.5px/1.4 var(--bsv-font);
+  font: 17px/1.45 var(--bsv-font);
   background:
     radial-gradient(1100px 520px at 50% -10%, #d7ebe4 0%, transparent 58%),
     linear-gradient(180deg, #e8eef2 0%, #dce4ea 100%);
@@ -363,27 +363,40 @@ body.blower-svn-gui {
 .bsv-list > li:last-child {
   margin-bottom: 0;
 }
+.bsv-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--bsv-row-h);
+  padding: 0 0.25rem 0 0.35rem;
+  border-radius: 6px;
+}
+.bsv-item:hover,
+.bsv-item:focus-within {
+  background: var(--bsv-accent-soft);
+}
 .bsv-row {
   display: grid;
   grid-template-columns: var(--bsv-ico) minmax(0, 1fr);
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-height: var(--bsv-row-h);
   height: var(--bsv-row-h);
-  padding: 0 0.5rem;
+  padding: 0 0.25rem;
   border-radius: 6px;
   text-decoration: none;
   color: inherit;
   box-sizing: border-box;
+  min-width: 0;
 }
 .bsv-row:hover,
 .bsv-row:focus-visible {
-  background: var(--bsv-accent-soft);
   outline: none;
 }
-.bsv-row[data-kind="up"] .bsv-ico { color: var(--bsv-muted); }
-.bsv-row[data-kind="dir"] .bsv-ico { color: var(--bsv-dir); }
-.bsv-row[data-kind="file"] .bsv-ico { color: var(--bsv-file); }
+.bsv-item[data-kind="up"] .bsv-ico { color: var(--bsv-muted); }
+.bsv-item[data-kind="dir"] .bsv-ico { color: var(--bsv-dir); }
+.bsv-item[data-kind="file"] .bsv-ico { color: var(--bsv-file); }
 .bsv-ico {
   width: var(--bsv-ico);
   height: var(--bsv-ico);
@@ -391,16 +404,38 @@ body.blower-svn-gui {
   flex: 0 0 auto;
 }
 .bsv-name {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.bsv-row[data-kind="dir"] .bsv-name,
-.bsv-row[data-kind="up"] .bsv-name {
+.bsv-item[data-kind="dir"] .bsv-name,
+.bsv-item[data-kind="up"] .bsv-name {
   font-weight: 600;
+}
+.bsv-dl {
+  appearance: none;
+  border: 1px solid rgba(15, 110, 86, 0.28);
+  background: #fff;
+  color: var(--bsv-accent-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.bsv-dl:hover:not(:disabled) {
+  background: var(--bsv-accent-soft);
+}
+.bsv-dl:disabled {
+  opacity: 0.65;
+  cursor: progress;
 }
 .bsv-kind { display: none; }
 .bsv-empty {
@@ -488,16 +523,29 @@ body.blower-svn-gui {
     const fileCount = listing.files.length;
 
     const listHtml = rows
-      .map(
-        (r) => `<li>
-      <a class="bsv-row" data-kind="${r.kind}" data-filter="${escapeHtml(
+      .map((r) => {
+        const canDl = r.kind === "file" || r.kind === "dir";
+        const dl = canDl
+          ? `<button type="button" class="bsv-dl" data-kind="${r.kind}" data-href="${escapeHtml(
+              r.href
+            )}" data-name="${escapeHtml(r.label)}" title="${
+              r.kind === "dir"
+                ? "Download folder as ZIP (client-side, using your session)"
+                : "Force download (avoids in-browser preview)"
+            }">Download</button>`
+          : "";
+        return `<li>
+      <div class="bsv-item" data-kind="${r.kind}" data-filter="${escapeHtml(
           r.filter.toLowerCase()
-        )}" href="${escapeHtml(r.href)}" title="${escapeHtml(r.label)}">
-        ${r.icon}
-        <span class="bsv-name">${escapeHtml(r.label)}</span>
-      </a>
-    </li>`
-      )
+        )}">
+        <a class="bsv-row" href="${escapeHtml(r.href)}" title="${escapeHtml(r.label)}">
+          ${r.icon}
+          <span class="bsv-name">${escapeHtml(r.label)}</span>
+        </a>
+        ${dl}
+      </div>
+    </li>`;
+      })
       .join("\n");
 
     return `
@@ -548,6 +596,250 @@ body.blower-svn-gui {
 </div>`;
   }
 
+  function crc32Table() {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table[i] = c >>> 0;
+    }
+    return table;
+  }
+  const CRC_TABLE = crc32Table();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function u16(n) {
+    const b = new Uint8Array(2);
+    new DataView(b.buffer).setUint16(0, n, true);
+    return b;
+  }
+  function u32(n) {
+    const b = new Uint8Array(4);
+    new DataView(b.buffer).setUint32(0, n, true);
+    return b;
+  }
+
+  function encodeUtf8(str) {
+    return new TextEncoder().encode(str);
+  }
+
+  /** Uncompressed (STORE) ZIP — enough for folder downloads without extra libs. */
+  function buildStoreZip(files) {
+    const parts = [];
+    const central = [];
+    let offset = 0;
+
+    for (const file of files) {
+      const nameBytes = encodeUtf8(file.name.replace(/^\/+/, ""));
+      const data = file.data;
+      const crc = crc32(data);
+      const local = [
+        u32(0x04034b50),
+        u16(20),
+        u16(0x0800), // UTF-8
+        u16(0), // store
+        u16(0),
+        u16(0),
+        u32(crc),
+        u32(data.length),
+        u32(data.length),
+        u16(nameBytes.length),
+        u16(0),
+        nameBytes,
+        data,
+      ];
+      const localSize =
+        30 + nameBytes.length + data.length;
+      for (const p of local) parts.push(p);
+
+      const cen = [
+        u32(0x02014b50),
+        u16(20),
+        u16(20),
+        u16(0x0800),
+        u16(0),
+        u16(0),
+        u16(0),
+        u32(crc),
+        u32(data.length),
+        u32(data.length),
+        u16(nameBytes.length),
+        u16(0),
+        u16(0),
+        u16(0),
+        u16(0),
+        u32(0),
+        u32(offset),
+        nameBytes,
+      ];
+      for (const p of cen) central.push(p);
+      offset += localSize;
+    }
+
+    const centralSize = central.reduce((n, p) => n + p.length, 0);
+    const end = [
+      u32(0x06054b50),
+      u16(0),
+      u16(0),
+      u16(files.length),
+      u16(files.length),
+      u32(centralSize),
+      u32(offset),
+      u16(0),
+    ];
+
+    const blobs = [...parts, ...central, ...end];
+    return new Blob(blobs, { type: "application/zip" });
+  }
+
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    document.documentElement.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  async function downloadFile(url, filename) {
+    const res = await fetch(url, {
+      credentials: "include",
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buf = await res.arrayBuffer();
+    triggerBlobDownload(
+      new Blob([buf], { type: "application/octet-stream" }),
+      filename || "download"
+    );
+  }
+
+  function parseSvnIndexXml(text) {
+    const doc = new DOMParser().parseFromString(text, "application/xml");
+    const index =
+      doc.querySelector("index") || doc.getElementsByTagName("index")[0];
+    if (!index) return { dirs: [], files: [] };
+    const dirs = [];
+    const files = [];
+    for (const n of [...index.children]) {
+      const tag = n.localName || n.tagName;
+      if (tag === "dir") {
+        dirs.push({
+          name: n.getAttribute("name") || "",
+          href: n.getAttribute("href") || "",
+        });
+      } else if (tag === "file") {
+        files.push({
+          name: n.getAttribute("name") || "",
+          href: n.getAttribute("href") || "",
+        });
+      }
+    }
+    return { dirs, files };
+  }
+
+  async function collectFolderFiles(dirUrl, prefix, out, limits) {
+    if (out.length >= limits.maxFiles) return;
+    if (prefix.split("/").filter(Boolean).length > limits.maxDepth) return;
+
+    const res = await fetch(dirUrl, {
+      credentials: "include",
+      cache: "no-store",
+      headers: { Accept: "application/xml, text/xml, */*" },
+    });
+    if (!res.ok) throw new Error(`List HTTP ${res.status} for ${dirUrl}`);
+    const text = await res.text();
+    if (!/<\s*svn[\s>]/i.test(text)) {
+      throw new Error("Folder listing is not SVN XML (server has no zip endpoint)");
+    }
+    const { dirs, files } = parseSvnIndexXml(text);
+    for (const f of files) {
+      if (out.length >= limits.maxFiles) break;
+      const fileUrl = new URL(f.href || f.name, dirUrl).href;
+      const fileRes = await fetch(fileUrl, {
+        credentials: "include",
+        cache: "no-store",
+      });
+      if (!fileRes.ok) continue;
+      const data = new Uint8Array(await fileRes.arrayBuffer());
+      out.push({
+        name: `${prefix}${f.name}`,
+        data,
+      });
+    }
+    for (const d of dirs) {
+      if (out.length >= limits.maxFiles) break;
+      const childUrl = new URL(d.href || `${d.name}/`, dirUrl).href;
+      await collectFolderFiles(
+        childUrl,
+        `${prefix}${d.name}/`,
+        out,
+        limits
+      );
+    }
+  }
+
+  async function downloadFolderAsZip(url, folderName) {
+    const files = [];
+    await collectFolderFiles(url.endsWith("/") ? url : `${url}/`, "", files, {
+      maxFiles: 400,
+      maxDepth: 8,
+    });
+    if (!files.length) throw new Error("Folder is empty or could not be listed");
+    const zipName = `${(folderName || "folder").replace(/[\\/:*?"<>|]/g, "_")}.zip`;
+    triggerBlobDownload(buildStoreZip(files), zipName);
+    return files.length;
+  }
+
+  function wireDownloads() {
+    const list = document.getElementById("bsv-list");
+    if (!list) return;
+    list.addEventListener("click", async (ev) => {
+      const btn = ev.target.closest?.(".bsv-dl");
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (btn.disabled) return;
+
+      const kind = btn.getAttribute("data-kind");
+      const href = btn.getAttribute("data-href");
+      const name = btn.getAttribute("data-name") || "download";
+      if (!href) return;
+
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = kind === "dir" ? "Zipping…" : "Saving…";
+      try {
+        if (kind === "file") {
+          await downloadFile(href, name);
+          btn.textContent = "Saved";
+        } else if (kind === "dir") {
+          const n = await downloadFolderAsZip(href, name);
+          btn.textContent = `ZIP (${n})`;
+        }
+      } catch (err) {
+        console.error(err);
+        btn.textContent = "Failed";
+        btn.title = String(err && err.message ? err.message : err);
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = label;
+        }, 1600);
+      }
+    });
+  }
+
   function wireFilter() {
     const input = document.getElementById("bsv-filter");
     const list = document.getElementById("bsv-list");
@@ -557,10 +849,10 @@ body.blower-svn-gui {
     const apply = () => {
       const q = input.value.trim().toLowerCase();
       let visible = 0;
-      for (const row of list.querySelectorAll(".bsv-row")) {
-        const hay = row.getAttribute("data-filter") || "";
+      for (const item of list.querySelectorAll(".bsv-item")) {
+        const hay = item.getAttribute("data-filter") || "";
         const show = !q || hay.includes(q);
-        row.parentElement.hidden = !show;
+        item.parentElement.hidden = !show;
         if (show) visible += 1;
       }
       if (empty) empty.hidden = visible > 0;
@@ -621,6 +913,7 @@ body.blower-svn-gui {
       body.appendChild(document.importNode(child, true));
     }
     wireFilter();
+    wireDownloads();
 
     document
       .querySelectorAll(

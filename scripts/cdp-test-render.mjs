@@ -105,6 +105,9 @@ const check = await send("Runtime.evaluate", {
       iconSize: ico ? Math.round(ico.getBoundingClientRect().width) : null,
       nameFontSize: document.querySelector('.bsv-name') ? getComputedStyle(document.querySelector('.bsv-name')).fontSize : null,
       listColumns: document.querySelector('.bsv-list') ? getComputedStyle(document.querySelector('.bsv-list')).columnCount : null,
+      downloadButtons: document.querySelectorAll('.bsv-dl').length,
+      fileDownloads: document.querySelectorAll('.bsv-dl[data-kind="file"]').length,
+      dirDownloads: document.querySelectorAll('.bsv-dl[data-kind="dir"]').length,
       marker: document.body && document.body.getAttribute('data-blower-svn-gui'),
       oldUiGone: !(document.body && document.body.innerText || '').includes('via Blower SVN GUI')
     };
