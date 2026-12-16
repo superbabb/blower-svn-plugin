@@ -91,6 +91,17 @@ const check = await send("Runtime.evaluate", {
       shellWidthRatio: shell ? +(shell.getBoundingClientRect().width / window.innerWidth).toFixed(3) : 0,
       heroTextAlign: hero ? getComputedStyle(hero).textAlign : null,
       rowHeight: row ? Math.round(row.getBoundingClientRect().height) : null,
+      rowGap: (() => {
+        const items = [...document.querySelectorAll('.bsv-list > li')];
+        if (items.length < 2) return null;
+        const a = items[0].getBoundingClientRect();
+        const b = items[1].getBoundingClientRect();
+        // Same column: gap = next.top - prev.bottom; cross-column skips.
+        if (Math.abs(a.left - b.left) < 2) return Math.round(b.top - a.bottom);
+        const sameCol = items.find((li, i) => i > 0 && Math.abs(items[0].getBoundingClientRect().left - li.getBoundingClientRect().left) < 2);
+        if (!sameCol) return null;
+        return Math.round(sameCol.getBoundingClientRect().top - a.bottom);
+      })(),
       iconSize: ico ? Math.round(ico.getBoundingClientRect().width) : null,
       nameFontSize: document.querySelector('.bsv-name') ? getComputedStyle(document.querySelector('.bsv-name')).fontSize : null,
       listColumns: document.querySelector('.bsv-list') ? getComputedStyle(document.querySelector('.bsv-list')).columnCount : null,

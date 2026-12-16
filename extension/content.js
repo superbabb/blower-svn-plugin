@@ -2,7 +2,7 @@
   "use strict";
 
   const MARKER = "data-blower-svn-gui";
-  const VERSION = "1.0.3";
+  const VERSION = "1.0.4";
   // Skip only when this exact version already painted the page.
   if (
     document.body?.getAttribute(MARKER) === VERSION &&
@@ -147,7 +147,8 @@
   --bsv-radius: 10px;
   --bsv-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --bsv-mono: "Cascadia Mono", "Consolas", "Microsoft YaHei UI", monospace;
-  --bsv-row-h: 28px;
+  --bsv-row-h: 36px;
+  --bsv-row-gap: 6px;
   --bsv-ico: 16px;
 }
 html, body {
@@ -350,26 +351,30 @@ body.blower-svn-gui {
 .bsv-list {
   list-style: none;
   margin: 0;
-  padding: 0.55rem 0.75rem 0.75rem;
-  columns: 3;
-  column-gap: 1rem;
+  padding: 0.65rem 0.9rem 0.9rem;
+  columns: 2;
+  column-gap: 1.35rem;
   flex: 1 1 auto;
 }
 .bsv-list > li {
   break-inside: avoid;
-  margin: 0;
+  margin: 0 0 var(--bsv-row-gap);
+}
+.bsv-list > li:last-child {
+  margin-bottom: 0;
 }
 .bsv-row {
   display: grid;
   grid-template-columns: var(--bsv-ico) minmax(0, 1fr);
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-height: var(--bsv-row-h);
   height: var(--bsv-row-h);
-  padding: 0 0.35rem;
-  border-radius: 5px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
   text-decoration: none;
   color: inherit;
+  box-sizing: border-box;
 }
 .bsv-row:hover,
 .bsv-row:focus-visible {
@@ -420,9 +425,6 @@ body.blower-svn-gui {
   font-weight: 600;
 }
 .bsv-footer a:hover { text-decoration: underline; }
-@media (max-width: 1100px) {
-  .bsv-list { columns: 2; }
-}
 @media (max-width: 700px) {
   .bsv-list { columns: 1; }
   .bsv-path { font-size: 1.15rem; }
