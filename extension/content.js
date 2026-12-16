@@ -2,7 +2,7 @@
   "use strict";
 
   const MARKER = "data-blower-svn-gui";
-  const VERSION = "1.0.2";
+  const VERSION = "1.0.3";
   // Skip only when this exact version already painted the page.
   if (
     document.body?.getAttribute(MARKER) === VERSION &&
@@ -126,9 +126,9 @@
     }
   }
 
-  const ICON_UP = `<svg class="bsv-ico" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 3.5 3.5 10H7v6.5h6V10h3.5L10 3.5Z"/></svg>`;
-  const ICON_DIR = `<svg class="bsv-ico" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4.2l1.3 1.5H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4A1.5 1.5 0 0 1 2.5 14.5v-9Z"/></svg>`;
-  const ICON_FILE = `<svg class="bsv-ico" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.5 2.5h6l3 3V17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Zm6 .8V6h2.6L11.5 3.3Z"/></svg>`;
+  const ICON_UP = `<svg class="bsv-ico" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 3.5 3.5 10H7v6.5h6V10h3.5L10 3.5Z"/></svg>`;
+  const ICON_DIR = `<svg class="bsv-ico" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4.2l1.3 1.5H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4A1.5 1.5 0 0 1 2.5 14.5v-9Z"/></svg>`;
+  const ICON_FILE = `<svg class="bsv-ico" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.5 2.5h6l3 3V17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Zm6 .8V6h2.6L11.5 3.3Z"/></svg>`;
 
   const FALLBACK_CSS = `
 :root {
@@ -147,17 +147,17 @@
   --bsv-radius: 10px;
   --bsv-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --bsv-mono: "Cascadia Mono", "Consolas", "Microsoft YaHei UI", monospace;
-  --bsv-row-h: 20px;
-  --bsv-ico: 12px;
+  --bsv-row-h: 28px;
+  --bsv-ico: 16px;
 }
 html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
   color: var(--bsv-ink);
-  font: 12.5px/1.35 var(--bsv-font);
+  font: 15.5px/1.4 var(--bsv-font);
   background:
-    radial-gradient(900px 420px at 50% -8%, #d7ebe4 0%, transparent 58%),
+    radial-gradient(1100px 520px at 50% -10%, #d7ebe4 0%, transparent 58%),
     linear-gradient(180deg, #e8eef2 0%, #dce4ea 100%);
 }
 body.blower-svn-gui {
@@ -167,11 +167,16 @@ body.blower-svn-gui {
   justify-content: flex-start;
   box-sizing: border-box;
   min-height: 100vh;
-  padding: 1.1rem 0.85rem 1.5rem;
+  padding: 0.85rem clamp(0.75rem, 2.5vw, 1.75rem) 1.25rem;
 }
 .bsv-shell {
-  width: min(720px, 100%);
+  width: min(1280px, 94vw);
+  max-width: 100%;
   margin: 0 auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 2.1rem);
 }
 .bsv-top {
   display: flex;
@@ -187,7 +192,7 @@ body.blower-svn-gui {
   gap: 0.45rem;
 }
 .bsv-brand-mark {
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -195,18 +200,18 @@ body.blower-svn-gui {
   background: var(--bsv-accent-soft);
   border: 1px solid rgba(15, 110, 86, 0.22);
   border-radius: 999px;
-  padding: 0.12rem 0.48rem;
+  padding: 0.18rem 0.55rem;
 }
 .bsv-brand-sub {
   color: var(--bsv-muted);
-  font-size: 0.72rem;
+  font-size: 0.88rem;
 }
 .bsv-help {
   color: var(--bsv-accent-ink);
   text-decoration: none;
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.18rem 0.45rem;
+  padding: 0.28rem 0.55rem;
   border-radius: 6px;
 }
 .bsv-help:hover { background: rgba(15, 110, 86, 0.1); }
@@ -216,10 +221,14 @@ body.blower-svn-gui {
   border-radius: var(--bsv-radius);
   box-shadow: var(--bsv-shadow);
   overflow: hidden;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 .bsv-hero {
   text-align: center;
-  padding: 0.7rem 0.9rem 0.55rem;
+  padding: 0.95rem 1.25rem 0.75rem;
   border-bottom: 1px solid var(--bsv-line);
   background: linear-gradient(180deg, #ffffff 0%, #f5f8fa 100%);
 }
@@ -228,11 +237,11 @@ body.blower-svn-gui {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem 0.45rem;
-  margin-bottom: 0.28rem;
+  gap: 0.35rem 0.55rem;
+  margin-bottom: 0.35rem;
 }
 .bsv-repo {
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -242,18 +251,18 @@ body.blower-svn-gui {
   display: inline-flex;
   align-items: center;
   font-family: var(--bsv-mono);
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--bsv-warn);
   background: var(--bsv-warn-soft);
   border: 1px solid rgba(138, 83, 16, 0.2);
   border-radius: 999px;
-  padding: 0.05rem 0.42rem;
+  padding: 0.12rem 0.55rem;
 }
 .bsv-path {
   margin: 0 auto;
-  max-width: 36em;
-  font-size: 1.05rem;
+  max-width: 48em;
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -263,10 +272,10 @@ body.blower-svn-gui {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.1rem 0.05rem;
-  margin-top: 0.28rem;
+  gap: 0.15rem 0.1rem;
+  margin-top: 0.35rem;
   font-family: var(--bsv-mono);
-  font-size: 0.66rem;
+  font-size: 0.8rem;
   color: var(--bsv-muted);
 }
 .bsv-crumbs span { opacity: 0.5; padding: 0 0.05rem; }
@@ -274,40 +283,39 @@ body.blower-svn-gui {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem 0.7rem;
-  padding: 0.4rem 0.7rem;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  padding: 0.55rem 1rem;
   border-bottom: 1px solid var(--bsv-line);
   background: #f3f6f8;
 }
 .bsv-stats {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 .bsv-stat {
-  font-size: 0.66rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--bsv-muted);
   background: rgba(26, 36, 44, 0.05);
   border-radius: 999px;
-  padding: 0.12rem 0.45rem;
+  padding: 0.2rem 0.55rem;
 }
 .bsv-filter {
-  width: min(220px, 100%);
+  width: min(280px, 100%);
   position: relative;
 }
 .bsv-filter input {
   width: 100%;
   box-sizing: border-box;
   border: 1px solid var(--bsv-line);
-  border-radius: 6px;
+  border-radius: 8px;
   background: #fff;
   color: var(--bsv-ink);
   font: inherit;
-  font-size: 0.75rem;
-  padding: 0.28rem 0.5rem 0.28rem 1.55rem;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.65rem 0.4rem 1.85rem;
   outline: none;
 }
 .bsv-filter input:focus {
@@ -317,10 +325,10 @@ body.blower-svn-gui {
 .bsv-filter::before {
   content: "";
   position: absolute;
-  left: 0.5rem;
+  left: 0.6rem;
   top: 50%;
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 0.7rem;
+  height: 0.7rem;
   transform: translateY(-55%);
   border: 1.5px solid var(--bsv-muted);
   border-radius: 50%;
@@ -330,9 +338,9 @@ body.blower-svn-gui {
 .bsv-filter::after {
   content: "";
   position: absolute;
-  left: 0.95rem;
+  left: 1.15rem;
   top: 58%;
-  width: 0.32rem;
+  width: 0.4rem;
   height: 1.5px;
   background: var(--bsv-muted);
   transform: rotate(45deg);
@@ -342,9 +350,10 @@ body.blower-svn-gui {
 .bsv-list {
   list-style: none;
   margin: 0;
-  padding: 0.35rem 0.45rem 0.5rem;
-  columns: 2;
-  column-gap: 0.55rem;
+  padding: 0.55rem 0.75rem 0.75rem;
+  columns: 3;
+  column-gap: 1rem;
+  flex: 1 1 auto;
 }
 .bsv-list > li {
   break-inside: avoid;
@@ -354,11 +363,11 @@ body.blower-svn-gui {
   display: grid;
   grid-template-columns: var(--bsv-ico) minmax(0, 1fr);
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.4rem;
   min-height: var(--bsv-row-h);
   height: var(--bsv-row-h);
-  padding: 0 0.28rem;
-  border-radius: 4px;
+  padding: 0 0.35rem;
+  border-radius: 5px;
   text-decoration: none;
   color: inherit;
 }
@@ -374,9 +383,10 @@ body.blower-svn-gui {
   width: var(--bsv-ico);
   height: var(--bsv-ico);
   display: block;
+  flex: 0 0 auto;
 }
 .bsv-name {
-  font-size: 0.78rem;
+  font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.2;
   overflow: hidden;
@@ -389,20 +399,20 @@ body.blower-svn-gui {
 }
 .bsv-kind { display: none; }
 .bsv-empty {
-  padding: 0.85rem 0.7rem;
+  padding: 1.1rem 0.9rem;
   text-align: center;
   color: var(--bsv-muted);
-  font-size: 0.78rem;
+  font-size: 0.95rem;
 }
 .bsv-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 0.7rem;
-  margin-top: 0.55rem;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.65rem;
   text-align: center;
   color: var(--bsv-muted);
-  font-size: 0.66rem;
+  font-size: 0.78rem;
 }
 .bsv-footer a {
   color: var(--bsv-accent-ink);
@@ -410,9 +420,13 @@ body.blower-svn-gui {
   font-weight: 600;
 }
 .bsv-footer a:hover { text-decoration: underline; }
-@media (max-width: 640px) {
+@media (max-width: 1100px) {
+  .bsv-list { columns: 2; }
+}
+@media (max-width: 700px) {
   .bsv-list { columns: 1; }
-  .bsv-path { font-size: 0.95rem; }
+  .bsv-path { font-size: 1.15rem; }
+  .bsv-toolbar { justify-content: center; }
 }
 `;
 

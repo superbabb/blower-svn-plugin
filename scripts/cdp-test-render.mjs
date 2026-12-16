@@ -85,11 +85,16 @@ const check = await send("Runtime.evaluate", {
       sample: [...document.querySelectorAll('.bsv-row .bsv-name')].slice(0,5).map(n => n.textContent.trim()),
       pathText: (document.querySelector('.bsv-path') || {}).textContent || '',
       bodyAlignItems: bodyCs.alignItems,
+      bodyFontSize: bodyCs.fontSize,
+      viewportWidth: window.innerWidth,
       shellWidth: shell ? Math.round(shell.getBoundingClientRect().width) : 0,
+      shellWidthRatio: shell ? +(shell.getBoundingClientRect().width / window.innerWidth).toFixed(3) : 0,
       heroTextAlign: hero ? getComputedStyle(hero).textAlign : null,
       rowHeight: row ? Math.round(row.getBoundingClientRect().height) : null,
       iconSize: ico ? Math.round(ico.getBoundingClientRect().width) : null,
+      nameFontSize: document.querySelector('.bsv-name') ? getComputedStyle(document.querySelector('.bsv-name')).fontSize : null,
       listColumns: document.querySelector('.bsv-list') ? getComputedStyle(document.querySelector('.bsv-list')).columnCount : null,
+      marker: document.body && document.body.getAttribute('data-blower-svn-gui'),
       oldUiGone: !(document.body && document.body.innerText || '').includes('via Blower SVN GUI')
     };
   })()`,
