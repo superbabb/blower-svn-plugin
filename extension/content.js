@@ -2,9 +2,10 @@
   "use strict";
 
   const MARKER = "data-blower-svn-gui";
-  // Skip only when this redesigned overlay is already on the page.
+  const VERSION = "1.0.2";
+  // Skip only when this exact version already painted the page.
   if (
-    document.body?.getAttribute(MARKER) === "1" &&
+    document.body?.getAttribute(MARKER) === VERSION &&
     document.querySelector(".bsv-shell")
   ) {
     return;
@@ -125,234 +126,241 @@
     }
   }
 
-  const ICON_UP = `<svg class="bsv-ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 3.5 3.5 10H7v6.5h6V10h3.5L10 3.5Z"/></svg>`;
-  const ICON_DIR = `<svg class="bsv-ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4.2l1.3 1.5H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4A1.5 1.5 0 0 1 2.5 14.5v-9Z"/></svg>`;
-  const ICON_FILE = `<svg class="bsv-ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.5 2.5h6l3 3V17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Zm6 .8V6h2.6L11.5 3.3Z"/></svg>`;
+  const ICON_UP = `<svg class="bsv-ico" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 3.5 3.5 10H7v6.5h6V10h3.5L10 3.5Z"/></svg>`;
+  const ICON_DIR = `<svg class="bsv-ico" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A1.5 1.5 0 0 1 4 4h4.2l1.3 1.5H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4A1.5 1.5 0 0 1 2.5 14.5v-9Z"/></svg>`;
+  const ICON_FILE = `<svg class="bsv-ico" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.5 2.5h6l3 3V17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Zm6 .8V6h2.6L11.5 3.3Z"/></svg>`;
 
   const FALLBACK_CSS = `
 :root {
-  --bsv-ink: #152029;
-  --bsv-muted: #5a6b78;
-  --bsv-line: rgba(21, 32, 41, 0.1);
-  --bsv-panel: rgba(255, 252, 248, 0.92);
-  --bsv-panel-solid: #fffdf9;
+  --bsv-ink: #1a242c;
+  --bsv-muted: #667582;
+  --bsv-line: rgba(26, 36, 44, 0.1);
+  --bsv-panel: #fbfcfd;
   --bsv-accent: #0f6e56;
-  --bsv-accent-soft: #d7efe6;
+  --bsv-accent-soft: #e5f4ef;
   --bsv-accent-ink: #0a4f3d;
-  --bsv-warn: #9a5b12;
-  --bsv-warn-soft: #f3e2c4;
-  --bsv-dir: #1f6f8b;
-  --bsv-file: #6b7280;
-  --bsv-shadow: 0 18px 50px rgba(21, 32, 41, 0.12);
-  --bsv-radius: 14px;
+  --bsv-warn: #8a5310;
+  --bsv-warn-soft: #f4e7cf;
+  --bsv-dir: #1c6580;
+  --bsv-file: #6a737c;
+  --bsv-shadow: 0 10px 28px rgba(26, 36, 44, 0.08);
+  --bsv-radius: 10px;
   --bsv-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --bsv-mono: "Cascadia Mono", "Consolas", "Microsoft YaHei UI", monospace;
+  --bsv-row-h: 20px;
+  --bsv-ico: 12px;
 }
 html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
   color: var(--bsv-ink);
-  font: 15px/1.45 var(--bsv-font);
+  font: 12.5px/1.35 var(--bsv-font);
   background:
-    radial-gradient(1200px 600px at 12% -10%, #c9e7df 0%, transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, #ead7b8 0%, transparent 45%),
-    linear-gradient(165deg, #edf2f4 0%, #d9e2e8 48%, #cfd8df 100%);
+    radial-gradient(900px 420px at 50% -8%, #d7ebe4 0%, transparent 58%),
+    linear-gradient(180deg, #e8eef2 0%, #dce4ea 100%);
 }
 body.blower-svn-gui {
-  padding: 0 0 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 1.1rem 0.85rem 1.5rem;
 }
 .bsv-shell {
-  max-width: 920px;
+  width: min(720px, 100%);
   margin: 0 auto;
-  padding: 1.25rem 1.1rem 0;
 }
 .bsv-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+  padding: 0 0.15rem;
 }
 .bsv-brand {
   display: flex;
   align-items: baseline;
-  gap: 0.55rem;
-  letter-spacing: 0.02em;
+  gap: 0.45rem;
 }
 .bsv-brand-mark {
-  font-size: 0.72rem;
+  font-size: 0.62rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--bsv-accent-ink);
   background: var(--bsv-accent-soft);
-  border: 1px solid rgba(15, 110, 86, 0.25);
+  border: 1px solid rgba(15, 110, 86, 0.22);
   border-radius: 999px;
-  padding: 0.22rem 0.65rem;
+  padding: 0.12rem 0.48rem;
 }
 .bsv-brand-sub {
   color: var(--bsv-muted);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
 }
 .bsv-help {
   color: var(--bsv-accent-ink);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.35rem 0.7rem;
-  border-radius: 8px;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
 }
-.bsv-help:hover {
-  background: rgba(15, 110, 86, 0.1);
-}
+.bsv-help:hover { background: rgba(15, 110, 86, 0.1); }
 .bsv-panel {
   background: var(--bsv-panel);
-  backdrop-filter: blur(10px);
   border: 1px solid var(--bsv-line);
   border-radius: var(--bsv-radius);
   box-shadow: var(--bsv-shadow);
   overflow: hidden;
 }
 .bsv-hero {
-  padding: 1.35rem 1.4rem 1.15rem;
+  text-align: center;
+  padding: 0.7rem 0.9rem 0.55rem;
   border-bottom: 1px solid var(--bsv-line);
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.65) 0%, transparent 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8fa 100%);
 }
 .bsv-kicker {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.65rem;
-  margin-bottom: 0.55rem;
+  justify-content: center;
+  gap: 0.3rem 0.45rem;
+  margin-bottom: 0.28rem;
 }
 .bsv-repo {
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--bsv-muted);
 }
 .bsv-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
   font-family: var(--bsv-mono);
-  font-size: 0.75rem;
+  font-size: 0.66rem;
   font-weight: 600;
   color: var(--bsv-warn);
   background: var(--bsv-warn-soft);
-  border: 1px solid rgba(154, 91, 18, 0.22);
+  border: 1px solid rgba(138, 83, 16, 0.2);
   border-radius: 999px;
-  padding: 0.18rem 0.6rem;
+  padding: 0.05rem 0.42rem;
 }
 .bsv-path {
-  margin: 0;
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  margin: 0 auto;
+  max-width: 36em;
+  font-size: 1.05rem;
   font-weight: 650;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
   word-break: break-word;
 }
 .bsv-crumbs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.15rem;
-  margin-top: 0.65rem;
+  justify-content: center;
+  gap: 0.1rem 0.05rem;
+  margin-top: 0.28rem;
   font-family: var(--bsv-mono);
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   color: var(--bsv-muted);
 }
-.bsv-crumbs span {
-  opacity: 0.55;
-  padding: 0 0.1rem;
-}
+.bsv-crumbs span { opacity: 0.5; padding: 0 0.05rem; }
 .bsv-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.85rem 1.15rem;
+  justify-content: center;
+  gap: 0.45rem 0.7rem;
+  padding: 0.4rem 0.7rem;
   border-bottom: 1px solid var(--bsv-line);
-  background: rgba(255,255,255,0.45);
+  background: #f3f6f8;
 }
 .bsv-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  justify-content: center;
+  gap: 0.3rem;
 }
 .bsv-stat {
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   font-weight: 600;
   color: var(--bsv-muted);
-  background: rgba(21, 32, 41, 0.05);
+  background: rgba(26, 36, 44, 0.05);
   border-radius: 999px;
-  padding: 0.28rem 0.65rem;
+  padding: 0.12rem 0.45rem;
 }
 .bsv-filter {
-  flex: 1 1 220px;
-  max-width: 280px;
+  width: min(220px, 100%);
   position: relative;
 }
 .bsv-filter input {
   width: 100%;
   box-sizing: border-box;
   border: 1px solid var(--bsv-line);
-  border-radius: 10px;
-  background: var(--bsv-panel-solid);
+  border-radius: 6px;
+  background: #fff;
   color: var(--bsv-ink);
   font: inherit;
-  font-size: 0.9rem;
-  padding: 0.55rem 0.8rem 0.55rem 2.1rem;
+  font-size: 0.75rem;
+  padding: 0.28rem 0.5rem 0.28rem 1.55rem;
   outline: none;
 }
 .bsv-filter input:focus {
   border-color: rgba(15, 110, 86, 0.45);
-  box-shadow: 0 0 0 3px rgba(15, 110, 86, 0.15);
+  box-shadow: 0 0 0 2px rgba(15, 110, 86, 0.12);
 }
 .bsv-filter::before {
   content: "";
   position: absolute;
-  left: 0.75rem;
+  left: 0.5rem;
   top: 50%;
-  width: 0.85rem;
-  height: 0.85rem;
+  width: 0.55rem;
+  height: 0.55rem;
   transform: translateY(-55%);
-  border: 2px solid var(--bsv-muted);
+  border: 1.5px solid var(--bsv-muted);
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.65;
   pointer-events: none;
 }
 .bsv-filter::after {
   content: "";
   position: absolute;
-  left: 1.45rem;
+  left: 0.95rem;
   top: 58%;
-  width: 0.45rem;
-  height: 2px;
+  width: 0.32rem;
+  height: 1.5px;
   background: var(--bsv-muted);
   transform: rotate(45deg);
-  opacity: 0.7;
+  opacity: 0.65;
   pointer-events: none;
 }
 .bsv-list {
   list-style: none;
   margin: 0;
-  padding: 0.35rem 0.45rem 0.55rem;
+  padding: 0.35rem 0.45rem 0.5rem;
+  columns: 2;
+  column-gap: 0.55rem;
+}
+.bsv-list > li {
+  break-inside: avoid;
+  margin: 0;
 }
 .bsv-row {
   display: grid;
-  grid-template-columns: 2rem 1fr auto;
+  grid-template-columns: var(--bsv-ico) minmax(0, 1fr);
   align-items: center;
-  gap: 0.55rem;
-  min-height: 2.55rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: 10px;
+  gap: 0.28rem;
+  min-height: var(--bsv-row-h);
+  height: var(--bsv-row-h);
+  padding: 0 0.28rem;
+  border-radius: 4px;
   text-decoration: none;
   color: inherit;
-  transition: background 120ms ease, transform 120ms ease;
 }
 .bsv-row:hover,
 .bsv-row:focus-visible {
@@ -363,42 +371,38 @@ body.blower-svn-gui {
 .bsv-row[data-kind="dir"] .bsv-ico { color: var(--bsv-dir); }
 .bsv-row[data-kind="file"] .bsv-ico { color: var(--bsv-file); }
 .bsv-ico {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: var(--bsv-ico);
+  height: var(--bsv-ico);
   display: block;
 }
 .bsv-name {
-  font-weight: 560;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .bsv-row[data-kind="dir"] .bsv-name,
 .bsv-row[data-kind="up"] .bsv-name {
-  font-weight: 650;
+  font-weight: 600;
 }
-.bsv-kind {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bsv-muted);
-  opacity: 0.85;
-}
+.bsv-kind { display: none; }
 .bsv-empty {
-  padding: 1.5rem 1.2rem;
+  padding: 0.85rem 0.7rem;
   text-align: center;
   color: var(--bsv-muted);
-  font-size: 0.95rem;
+  font-size: 0.78rem;
 }
 .bsv-footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin: 1rem 0.15rem 0;
+  justify-content: center;
+  gap: 0.25rem 0.7rem;
+  margin-top: 0.55rem;
+  text-align: center;
   color: var(--bsv-muted);
-  font-size: 0.78rem;
+  font-size: 0.66rem;
 }
 .bsv-footer a {
   color: var(--bsv-accent-ink);
@@ -406,10 +410,9 @@ body.blower-svn-gui {
   font-weight: 600;
 }
 .bsv-footer a:hover { text-decoration: underline; }
-@media (max-width: 560px) {
-  .bsv-shell { padding: 0.85rem 0.7rem 0; }
-  .bsv-hero { padding: 1.1rem 1rem 1rem; }
-  .bsv-filter { max-width: none; }
+@media (max-width: 640px) {
+  .bsv-list { columns: 1; }
+  .bsv-path { font-size: 0.95rem; }
 }
 `;
 
@@ -473,16 +476,16 @@ body.blower-svn-gui {
         (r) => `<li>
       <a class="bsv-row" data-kind="${r.kind}" data-filter="${escapeHtml(
           r.filter.toLowerCase()
-        )}" href="${escapeHtml(r.href)}">
+        )}" href="${escapeHtml(r.href)}" title="${escapeHtml(r.label)}">
         ${r.icon}
         <span class="bsv-name">${escapeHtml(r.label)}</span>
-        <span class="bsv-kind">${escapeHtml(r.kindLabel)}</span>
       </a>
     </li>`
       )
       .join("\n");
 
     return `
+<style id="blower-svn-fallback">${FALLBACK_CSS}</style>
 <div class="bsv-shell">
   <div class="bsv-top">
     <div class="bsv-brand">
@@ -556,27 +559,23 @@ body.blower-svn-gui {
       document.getElementsByTagName("head")[0] ||
       document.documentElement;
     const origin = location.origin;
+    const XHTML = "http://www.w3.org/1999/xhtml";
 
     // Do not load host svnindex.css — it fights the redesigned overlay.
     document.querySelectorAll('link[data-blower-svn="css"]').forEach((n) => n.remove());
-
-    let style = document.getElementById("blower-svn-fallback");
-    if (!style) {
-      style = document.createElement("style");
-      style.id = "blower-svn-fallback";
-      head.appendChild(style);
-    }
-    style.textContent = FALLBACK_CSS;
+    document.querySelectorAll("style#xml-viewer-style").forEach((n) => n.remove());
+    // Remove stale copies; fresh CSS is imported with the body fragment.
+    document.querySelectorAll("style#blower-svn-fallback").forEach((n) => n.remove());
 
     if (!document.querySelector('link[data-blower-svn="icon"]')) {
-      const icon = document.createElement("link");
+      const icon = document.createElementNS
+        ? document.createElementNS(XHTML, "link")
+        : document.createElement("link");
       icon.setAttribute("data-blower-svn", "icon");
-      icon.rel = "icon";
-      icon.href = `${origin}/favicon.ico`;
+      icon.setAttribute("rel", "icon");
+      icon.setAttribute("href", `${origin}/favicon.ico`);
       head.appendChild(icon);
     }
-
-    document.querySelectorAll("style#xml-viewer-style").forEach((n) => n.remove());
   }
 
   function render(listing) {
@@ -593,7 +592,7 @@ body.blower-svn-gui {
       document.documentElement.appendChild(body);
     }
 
-    body.setAttribute(MARKER, "1");
+    body.setAttribute(MARKER, VERSION);
     body.setAttribute("class", "blower-svn-gui");
 
     // XML documents reject HTML5 innerHTML (void tags, etc.). Parse as HTML and import.

@@ -66,20 +66,33 @@ const injected = await send("Runtime.evaluate", {
 await new Promise((r) => setTimeout(r, 1500));
 
 const check = await send("Runtime.evaluate", {
-  expression: `({
-    title: document.title,
-    marker: document.body && document.body.getAttribute('data-blower-svn-gui'),
-    hasShell: !!document.querySelector('.bsv-shell'),
-    hasPath: !!document.querySelector('.bsv-path'),
-    hasFilter: !!document.querySelector('#bsv-filter'),
-    rowCount: document.querySelectorAll('.bsv-row').length,
-    dirRows: document.querySelectorAll('.bsv-row[data-kind="dir"]').length,
-    sample: [...document.querySelectorAll('.bsv-row .bsv-name')].slice(0,5).map(n => n.textContent.trim()),
-    pathText: (document.querySelector('.bsv-path') || {}).textContent || '',
-    bodySnippet: (document.body && document.body.innerText || '').slice(0, 400),
-    xsltWarningGone: !(document.body && document.body.innerText || '').includes('XSLT'),
-    oldUiGone: !(document.body && document.body.innerText || '').includes('via Blower SVN GUI')
-  })`,
+  expression: `(() => {
+    const row = document.querySelector('.bsv-row');
+    const ico = document.querySelector('.bsv-ico');
+    const shell = document.querySelector('.bsv-shell');
+    const hero = document.querySelector('.bsv-hero');
+    const rs = row ? getComputedStyle(row) : null;
+    const is = ico ? getComputedStyle(ico) : null;
+    const bodyCs = getComputedStyle(document.body);
+    return {
+      title: document.title,
+      marker: document.body && document.body.getAttribute('data-blower-svn-gui'),
+      hasShell: !!shell,
+      hasPath: !!document.querySelector('.bsv-path'),
+      hasFilter: !!document.querySelector('#bsv-filter'),
+      rowCount: document.querySelectorAll('.bsv-row').length,
+      dirRows: document.querySelectorAll('.bsv-row[data-kind="dir"]').length,
+      sample: [...document.querySelectorAll('.bsv-row .bsv-name')].slice(0,5).map(n => n.textContent.trim()),
+      pathText: (document.querySelector('.bsv-path') || {}).textContent || '',
+      bodyAlignItems: bodyCs.alignItems,
+      shellWidth: shell ? Math.round(shell.getBoundingClientRect().width) : 0,
+      heroTextAlign: hero ? getComputedStyle(hero).textAlign : null,
+      rowHeight: row ? Math.round(row.getBoundingClientRect().height) : null,
+      iconSize: ico ? Math.round(ico.getBoundingClientRect().width) : null,
+      listColumns: document.querySelector('.bsv-list') ? getComputedStyle(document.querySelector('.bsv-list')).columnCount : null,
+      oldUiGone: !(document.body && document.body.innerText || '').includes('via Blower SVN GUI')
+    };
+  })()`,
   returnByValue: true,
 });
 console.log(
